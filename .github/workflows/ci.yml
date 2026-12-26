@@ -16,6 +16,7 @@ jobs:
           python-version: "3.x"
 
       - name: Installation des dependances
+        working-directory: tp3
         run: pip install -r requirements-dev.txt
 
   publish:
@@ -36,6 +37,6 @@ jobs:
 
       - uses: docker/build-push-action@v6
         with:
-          context: .
+          context: ./tp3
           push: true
           tags: ghcr.io/khayritrabelsi/tp1-devops:${{ github.sha }}
